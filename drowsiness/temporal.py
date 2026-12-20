@@ -28,6 +28,7 @@ class TemporalState:
     microsleeps_60s: int = 0
     total_microsleeps: int = 0
     yawns_180s: int = 0
+    yawning_now: bool = False         # a confirmed yawn is in progress this frame
     nods_60s: int = 0
     total_nods: int = 0
     driver_visible: bool = True
@@ -65,6 +66,7 @@ class TemporalAnalyzer:
             self._update_head_mouth(t, mh)
         else:
             s.microsleep_active = False
+            s.yawning_now = False
             self._microsleep_counted = False
             self._nod_counted = False
         s.driver_visible = (t - self._last_face_t) < config.FACE_LOST_SEC
@@ -108,6 +110,7 @@ class TemporalAnalyzer:
 
     def _update_head_mouth(self, t, mh):
         s = self.state
+        s.yawning_now = mh.yawning
         if mh.yawn_event:
             self._yawns.append(t)
         if mh.head_down and mh.head_down_duration >= config.NOD_MIN_SEC and not self._nod_counted:
