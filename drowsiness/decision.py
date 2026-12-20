@@ -6,6 +6,8 @@
     2+ yawns in 3 min                -> +1   (supporting)
     Head nod in the last 60 s        -> +1   (supporting)
     0-1 ALERT, 2-3 WARNING, 4+ DROWSY
+    A yawn in progress               -> at least WARNING, eyes open or closed
+                                        (config.YAWN_WARNING; held 10 s like any level)
 """
 from dataclasses import dataclass, field
 
@@ -60,6 +62,11 @@ class DecisionEngine:
             raw = WARNING
         else:
             raw = ALERT
+
+        # A yawn is a drowsiness sign by itself: warn even if the eyes stay open.
+        if config.YAWN_WARNING and ts.yawning_now:
+            reasons.append("yawning")
+            raw = max(raw, WARNING)
         s.raw_level, s.reasons = raw, reasons
 
         # Rise at once; fall only after LEVEL_DOWN_HOLD_SEC at the lower level.

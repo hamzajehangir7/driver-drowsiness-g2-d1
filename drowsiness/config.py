@@ -32,6 +32,8 @@ BLINK_MAX_SEC = 0.50        # longer closures are "long closures" (not a normal 
 MAR_OPEN = 0.35             # mouth counts as "open" (talking, etc.)
 MAR_YAWN = 0.60             # mouth wide open, possible yawn
 YAWN_MIN_SEC = 1.5          # wide open at least this long = yawn
+YAWN_WARNING = True         # a confirmed yawn raises at least WARNING on its own,
+                            # whether the eyes are open or closed
 
 # ---------------- SG-3 Head pose ----------------
 HEAD_DOWN_DEG = 20.0        # head pitched down this much more than baseline = "head down"

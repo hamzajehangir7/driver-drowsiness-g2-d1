@@ -212,6 +212,8 @@ class Display:
             y[0] += 66
             if "MICROSLEEP" in d.reasons:
                 line("  MICROSLEEP -> DROWSY", "", RED)
+            if "yawning" in d.reasons:
+                line("  YAWN -> WARNING", "", ORANGE)
             for k, v in d.points.items():
                 line(f"  {k}", f"+{v}", ORANGE)
             if hold is not None:
