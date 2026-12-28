@@ -9,3 +9,6 @@ __pycache__/
 *.mov
 # raw face images/videos must not be committed (privacy) — keep only feature logs
 data/raw/
+
+# exception: Jetson demo video, added with the group's agreement
+!media/jetson_demo_cpu_gpu.mp4
